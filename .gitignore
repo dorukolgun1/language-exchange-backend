@@ -57,8 +57,6 @@ node_modules/
 npm-debug.log
 yarn-error.log
 
-# Expo (not needed for backend)
-.expo/
 
 # Environment variables and secrets
 .env
