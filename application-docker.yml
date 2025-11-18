@@ -1,0 +1,40 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://langx-db:5432/langx
+    username: postgres
+    password: postgres
+    hikari:
+      # Connection pool tuning for production
+      minimum-idle: 5
+      maximum-pool-size: 20
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      leak-detection-threshold: 60000
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      percentiles:
+        http.server.requests: 0.5,0.95,0.99
+    tags:
+      application: ${spring.application.name:language-exchange-backend}
+
+app:
+  security:
+    jwt:
+      secret: ${APP_SECURITY_JWT_SECRET}
+      expiration-minutes: ${APP_SECURITY_JWT_EXPIRATION_MINUTES}

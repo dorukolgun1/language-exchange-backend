@@ -1,0 +1,83 @@
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Build outputs
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.log
+
+# Test results
+mvn_test_result.txt
+*.test-result
+surefire-reports/
+test-results/
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# Eclipse
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# VS Code
+.vscode/
+
+# Mac OS
+.DS_Store
+
+# Node.js (if accidentally created)
+package-lock.json
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Expo (not needed for backend)
+.expo/
+
+# Environment variables and secrets
+.env
+.env.local
+.env.*.local
+application-local.yml
+application-secret.yml
+
+# Database
+*.db
+*.sqlite
+
+# Logs
+logs/
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.bak
+*~

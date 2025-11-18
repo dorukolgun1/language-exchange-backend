@@ -1,0 +1,48 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-test.sql
+      continue-on-error: true 
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        globally_quoted_identifiers: false
+        format_sql: false
+    show-sql: false
+    database-platform: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: false
+    baseline-on-migrate: false
+
+app:
+  security:
+    jwt:
+      secret: test-secret-key-for-testing-purposes-only-at-least-32-chars-long-for-hmac-sha256
+      expiration-minutes: 60
+  uploads:
+    directory: /tmp/test-uploads
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      enabled: true
+
+logging:
+  level:
+    root: WARN
+    app.languageexchange: DEBUG
+    org.springframework: WARN
+    org.hibernate: WARN
+
