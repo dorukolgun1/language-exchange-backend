@@ -1,5 +1,6 @@
 package app.languageexchange.service.impl;
 
+import app.languageexchange.domain.enums.Nationality;
 import app.languageexchange.domain.service.UserService;
 import app.languageexchange.exception.ConflictException;
 import app.languageexchange.dto.auth.RegisterRequestDto;
@@ -36,6 +37,9 @@ public class UserServiceImpl implements UserService {
                 .learningLanguages(req.learningLanguages())
                 .knownLanguageProficiencies(
                         req.knownLanguageProficiencies() != null ? req.knownLanguageProficiencies() : java.util.Map.of())
+                .age(req.age() != null ? req.age() : 18)
+                .nationality(req.nationality() != null ? req.nationality() : Nationality.OTHER)
+                .profilePhotoUrl("")
                 .build();
 
         return mapper.toDto(userRepository.save(entity));

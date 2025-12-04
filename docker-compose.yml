@@ -19,7 +19,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
     ports:
-      - "5432:5432" # dışarı açmak istemezsen bunu silebilirsin
+      - "5432:5432"
     volumes:
       - langx_data:/var/lib/postgresql/data
     healthcheck:
@@ -39,21 +39,16 @@ services:
       - .env
     environment:
       SPRING_PROFILES_ACTIVE: docker
-      # Spring DB ayarları
       SPRING_DATASOURCE_URL: jdbc:postgresql://langx-db:5432/${POSTGRES_DB}
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD}
-      # JWT Security
+
       APP_SECURITY_JWT_SECRET: ${APP_SECURITY_JWT_SECRET}
       APP_SECURITY_JWT_EXPIRATION_MINUTES: ${APP_SECURITY_JWT_EXPIRATION_MINUTES:-60}
-      # Agora Video Call
       AGORA_APP_ID: ${AGORA_APP_ID}
       AGORA_APP_CERTIFICATE: ${AGORA_APP_CERTIFICATE}
       AGORA_TOKEN_EXPIRATION: ${AGORA_TOKEN_EXPIRATION:-3600}
-      # İstersen actuator/prome açmak için (uygulamada varsa) şunları da kullanabilirsin:
-      # MANAGEMENT_ENDPOINTS_WEB_EXPOSURE_INCLUDE: health,info,prometheus
-      # MANAGEMENT_METRICS_EXPORT_PROMETHEUS_ENABLED: "true"
-      # MANAGEMENT_ENDPOINT_PROMETHEUS_ENABLED: "true"
+
     depends_on:
       langx-db:
         condition: service_healthy

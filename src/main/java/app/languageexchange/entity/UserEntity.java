@@ -14,7 +14,6 @@ import java.util.Set;
 @Getter @Setter
 @NoArgsConstructor @AllArgsConstructor @Builder
 public class UserEntity {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -50,12 +49,14 @@ public class UserEntity {
     @Column(name = "language", nullable = false)
     private Set<Language> learningLanguages;
 
+    @Column(nullable = false)
     private Integer age;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private Nationality nationality;
 
-    @Column(name = "profile_photo_url")
+    @Column(name = "profile_photo_url", nullable = false)
     private String profilePhotoUrl;
 
     @Column(name = "bio", columnDefinition = "TEXT")
